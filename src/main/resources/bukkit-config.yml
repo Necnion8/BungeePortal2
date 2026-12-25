@@ -1,6 +1,8 @@
+teleport-portal-login-to-spawn: false
+
 messages:
   connecting: ""
   not-found-portal: ""
-  # eg.
+  # e.g.
   #  connecting: "&aConnecting to the {server} server..."
   #  not-found-portal: "&cThere is no destination portal. ({portal})"

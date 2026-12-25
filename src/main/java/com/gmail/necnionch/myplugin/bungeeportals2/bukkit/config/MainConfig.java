@@ -10,6 +10,10 @@ public class MainConfig extends BukkitConfigDriver {
     }
 
 
+    public boolean isTeleportPortalLoginToSpawn() {
+        return config.getBoolean("teleport-portal-login-to-spawn", false);
+    }
+
     public String getConnectingMessage(String serverName) {
         return ChatColor.translateAlternateColorCodes('&',
                 config.getString("messages.connecting", "").replaceAll("\\{server}", serverName));

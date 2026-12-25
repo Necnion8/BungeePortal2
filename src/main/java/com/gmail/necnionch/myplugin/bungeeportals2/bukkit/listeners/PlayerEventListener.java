@@ -83,11 +83,16 @@ public class PlayerEventListener implements Listener {
         if (portal != null) {
             manager.putPortalInside(p);
 
-            BlockFace dir = portal.getDirection();
-            if (dir != null) {
-                Location loc = p.getLocation().clone();
-                loc.setYaw(Util.directionToYaw(dir));
-                p.teleport(loc);
+            if (pl.getMainConfig().isTeleportPortalLoginToSpawn()) {
+                p.teleport(p.getWorld().getSpawnLocation().clone().add(.5, .0, .5));
+
+            } else {
+                BlockFace dir = portal.getDirection();
+                if (dir != null) {
+                    Location loc = p.getLocation().clone();
+                    loc.setYaw(Util.directionToYaw(dir));
+                    p.teleport(loc);
+                }
             }
         }
 
