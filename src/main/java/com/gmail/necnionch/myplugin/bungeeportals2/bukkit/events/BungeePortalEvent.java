@@ -7,10 +7,11 @@ import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 
 public class BungeePortalEvent extends Event implements Cancellable {
+
     private static final HandlerList handlers = new HandlerList();
     private boolean cancelled;
-    private Player player;
-    private Portal portal;
+    private final Player player;
+    private final Portal portal;
 
     public BungeePortalEvent(Player player, Portal portal) {
         this.player = player;
@@ -38,6 +39,10 @@ public class BungeePortalEvent extends Event implements Cancellable {
 
     @Override
     public HandlerList getHandlers() {
+        return handlers;
+    }
+
+    public static HandlerList getHandlerList() {
         return handlers;
     }
 
